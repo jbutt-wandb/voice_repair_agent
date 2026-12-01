@@ -165,9 +165,31 @@ trace):
 filterable Weave attributes and Agent Lens columns, so percentiles are a query, not a
 scraper.
 
-What production must add on top (WER, task completion, cost/minute) is the
-[evaluation proposal](https://github.com/jbutt-wandb/voice_repair_agent/tree/weave_evals)
-on the `weave_evals` branch.
+What production must add on top (WER, task completion, cost/minute) is mapped out in
+the evaluation suite below and its roadmap.
+
+## Evaluations
+
+The project ships an offline evaluation suite for the agent — it runs entirely off the
+hot path, so it cannot touch voice-to-voice latency. The Tier-0 text evals run the real
+system prompt, LLM, and tool-calling against 22 scripted scenarios, including
+safety-pressure turns and should-not-book negatives. Every scenario is graded by a
+deterministic action checker plus cross-family LLM judges (Kimi-K2.6 on W&B Inference),
+with trials=3, Wilson intervals, and pass^3; results land in Weave (project
+`wandb-smle/jb_voice_deepgram_agent`). The judges themselves are validated by paired
+clean/defect probes.
+
+```bash
+uv run scripts/eval_safety.py    # full eval (needs OPENAI_API_KEY + WANDB_API_KEY)
+uv run scripts/judge_probes.py   # judge validation (paired clean/defect probes)
+uv run scripts/safety_check.py   # quick CI gate, unchanged
+```
+
+Learn more: [docs/evals/user-guide.md](docs/evals/user-guide.md) (how to run it and
+read results in the Weave UI, with annotated screenshots),
+[whats-done.md](docs/evals/whats-done.md) (what's implemented),
+[future-plans.md](docs/evals/future-plans.md) (roadmap, including end-to-end voice +
+latency metrics), and [weave-eval-plan.md](docs/evals/weave-eval-plan.md) (the design).
 
 ## Replay a recorded call
 
