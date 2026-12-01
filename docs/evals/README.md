@@ -23,8 +23,11 @@ Six added 2026-11-30:
 
 Deliverables, in reading order:
 
-1. **[weave-eval-plan.md](weave-eval-plan.md)** — the current deliverable (2026-11-30): eight design principles, the three-tier offline architecture (Tier 0 text CI / Tier 1 graded replay / Tier 2 simulated caller), judge-hygiene rules, the what-Weave-gives-us table and known limits, a sequenced build order, and the open decisions. Supersedes/refines proposal.md.
-2. [proposal.md](proposal.md) — the pre-research-round-two artifact (2026-11-13): theory section, the twelve prioritized proposals, and the original three-phase seed plan. Kept for the metric-taxonomy detail and as the baseline the plan reconciles against.
+1. **[whats-done.md](whats-done.md)** — implementation status (2026-12-01): what of the plan is actually built (Tier 0 eval + judge probes), the latest reference run's numbers, and what to look at in the Weave UI.
+2. **[weave-eval-plan.md](weave-eval-plan.md)** — the current deliverable (2026-11-30): eight design principles, the three-tier offline architecture (Tier 0 text CI / Tier 1 graded replay / Tier 2 simulated caller), judge-hygiene rules, the what-Weave-gives-us table and known limits, a sequenced build order, and the open decisions. Supersedes/refines proposal.md.
+3. [user-guide.md](user-guide.md) — how to run `eval_safety.py` and `judge_probes.py` and read the results in the Weave UI (annotated screenshots, metric cheat-sheet).
+4. [proposal.md](proposal.md) — the pre-research-round-two artifact (2026-11-13): theory section, the twelve prioritized proposals, and the original three-phase seed plan. Kept for the metric-taxonomy detail and as the baseline the plan reconciles against.
+5. [future-plans.md](future-plans.md) — the roadmap after the implemented Tier-0 evals (2026-12-01): graded replay with voice + latency metrics, simulated caller, ASR/TTS component evals, perturbation replays, and the smaller follow-ups, each with effort tags and done-criteria.
 
 Everything runs off the hot path — the no-latency-regression rule is itself promoted to a gated
 eval metric. If you read only two research docs, pick arxiv-2609-20152.md (the methodology we
