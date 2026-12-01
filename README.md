@@ -235,10 +235,13 @@ server/agent_lens.py        Agent Lens emission: one conversation turn per voice
 manuals/*.md                4 simulated product manuals (safe vs. specialist-only)
 static/                     UI, capture worklet (mic→16 kHz), ring-buffer playback
 scripts/safety_check.py     ★ safety eval harness (LLM-as-judge + tool assertions)
+scripts/eval_safety.py      ★ Weave evaluation: 22 scenarios, split Kimi judges, Wilson + pass^3
+scripts/judge_probes.py     judge validation (paired clean/defect probes)
 scripts/e2e_check.py        full-pipeline integration check (incl. a real barge-in)
 scripts/replay_session.py   ★ replay recorded calls / fixture scenarios through the live app
 scripts/export_fixtures.py  turn any recorded call into a replay scenario
 tests/fixtures/             the two shipped scenarios (trimmed audio + photos + manifests)
+docs/evals/                 evaluation docs: user guide (start here), roadmap, research notes
 ```
 
 Start reading at `server/session.py` — the module docstring is the wire protocol and
